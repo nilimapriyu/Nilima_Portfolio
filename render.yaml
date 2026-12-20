@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: nilima-portfolio-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/portfolio/health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: FRONTEND_ORIGIN
+        value: https://nilimapriyu.github.io

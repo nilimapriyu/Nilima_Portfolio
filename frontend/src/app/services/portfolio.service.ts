@@ -1,6 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of, catchError, tap } from 'rxjs';
+import { environment } from '../../environments/environment';
 import {
   ProfileInfo,
   SkillCategory,
@@ -16,7 +17,7 @@ import {
 })
 export class PortfolioService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:5000/api/portfolio';
+  private apiUrl = `${environment.apiBaseUrl}/api/portfolio`;
 
   // Signals for reactive component consumption
   profile = signal<ProfileInfo>(this.getDefaultProfile());

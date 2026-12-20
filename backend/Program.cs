@@ -13,9 +13,22 @@ builder.Services.AddSingleton<IPortfolioService, PortfolioService>();
 // CORS configuration for Angular frontend
 builder.Services.AddCors(options =>
 {
+    var allowedOrigins = new List<string>
+    {
+        "http://localhost:4200",
+        "http://127.0.0.1:4200"
+    };
+    var frontendOrigins = builder.Configuration["FRONTEND_ORIGIN"];
+    if (!string.IsNullOrWhiteSpace(frontendOrigins))
+    {
+        allowedOrigins.AddRange(frontendOrigins.Split(
+            ',',
+            StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+    }
+
     options.AddPolicy("AllowAngularApp", policy =>
     {
-        policy.WithOrigins("http://localhost:4200", "http://127.0.0.1:4200")
+        policy.WithOrigins(allowedOrigins.ToArray())
               .AllowAnyHeader()
               .AllowAnyMethod();
     });

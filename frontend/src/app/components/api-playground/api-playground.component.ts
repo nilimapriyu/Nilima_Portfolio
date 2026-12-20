@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { PortfolioService } from '../../services/portfolio.service';
+import { environment } from '../../../environments/environment';
 
 interface ApiEndpoint {
   method: 'GET' | 'POST';
@@ -60,7 +61,7 @@ interface ApiEndpoint {
           <div class="url-bar-container">
             <div class="url-display font-mono">
               <span class="method-tag">{{ selectedEndpoint().method }}</span>
-              <span class="base-url">http://localhost:5000</span>
+              <span class="base-url">{{ apiBaseUrl }}</span>
               <span class="endpoint-path">{{ selectedEndpoint().path }}</span>
             </div>
 
@@ -335,6 +336,7 @@ interface ApiEndpoint {
 export class ApiPlaygroundComponent {
   private http = inject(HttpClient);
   portfolioService = inject(PortfolioService);
+  apiBaseUrl = environment.apiBaseUrl;
 
   endpoints: ApiEndpoint[] = [
     { method: 'GET', path: '/api/portfolio/profile', label: 'Profile Summary', description: 'Returns developer overview, bio, career highlights and impact statistics.' },
@@ -361,7 +363,7 @@ export class ApiPlaygroundComponent {
   executeApiCall() {
     this.loading.set(true);
     const startTime = performance.now();
-    const url = `http://localhost:5000${this.selectedEndpoint().path}`;
+    const url = `${this.apiBaseUrl}${this.selectedEndpoint().path}`;
 
     this.http.get(url).subscribe({
       next: (data) => {
